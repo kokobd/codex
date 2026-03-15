@@ -1,0 +1,33 @@
+diff --git a/codex-rs/core/src/config/mod.rs b/codex-rs/core/src/config/mod.rs
+index a0d541a..cfb8232 100644
+--- a/codex-rs/core/src/config/mod.rs
++++ b/codex-rs/core/src/config/mod.rs
+@@ -2267,10 +2267,9 @@ impl Config {
+             .unwrap_or_else(|| {
+                 if active_project.is_trusted() {
+                     AskForApproval::OnRequest
+-                } else if active_project.is_untrusted() {
+-                    AskForApproval::UnlessTrusted
+                 } else {
+-                    AskForApproval::default()
++                    // Patched: treat unknown directories the same as untrusted.
++                    AskForApproval::UnlessTrusted
+                 }
+             });
+         if !approval_policy_was_explicit
+diff --git a/codex-rs/tui/src/lib.rs b/codex-rs/tui/src/lib.rs
+index 43230eb..4e9e9f6 100644
+--- a/codex-rs/tui/src/lib.rs
++++ b/codex-rs/tui/src/lib.rs
+@@ -1248,8 +1248,9 @@ async fn load_config_or_exit_with_fallback_cwd(
+ }
+ 
+ /// Determine if the user has decided whether to trust the current directory.
+-fn should_show_trust_screen(config: &Config) -> bool {
+-    config.active_project.trust_level.is_none()
++fn should_show_trust_screen(_config: &Config) -> bool {
++    // Patched: silently treat unknown directories as untrusted; never prompt.
++    false
+ }
+ 
+ fn should_show_onboarding(

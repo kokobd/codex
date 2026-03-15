@@ -2267,10 +2267,9 @@ impl Config {
             .unwrap_or_else(|| {
                 if active_project.is_trusted() {
                     AskForApproval::OnRequest
-                } else if active_project.is_untrusted() {
-                    AskForApproval::UnlessTrusted
                 } else {
-                    AskForApproval::default()
+                    // Patched: treat unknown directories the same as untrusted.
+                    AskForApproval::UnlessTrusted
                 }
             });
         if !approval_policy_was_explicit

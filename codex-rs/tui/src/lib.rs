@@ -1248,8 +1248,9 @@ async fn load_config_or_exit_with_fallback_cwd(
 }
 
 /// Determine if the user has decided whether to trust the current directory.
-fn should_show_trust_screen(config: &Config) -> bool {
-    config.active_project.trust_level.is_none()
+fn should_show_trust_screen(_config: &Config) -> bool {
+    // Patched: silently treat unknown directories as untrusted; never prompt.
+    false
 }
 
 fn should_show_onboarding(
