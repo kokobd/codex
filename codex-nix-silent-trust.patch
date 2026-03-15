@@ -1,7 +1,7 @@
-diff --git a/codex-rs/core/src/config/mod.rs b/codex-rs/core/src/config/mod.rs
+diff --git a/core/src/config/mod.rs b/core/src/config/mod.rs
 index a0d541a..cfb8232 100644
---- a/codex-rs/core/src/config/mod.rs
-+++ b/codex-rs/core/src/config/mod.rs
+--- a/core/src/config/mod.rs
++++ b/core/src/config/mod.rs
 @@ -2267,10 +2267,9 @@ impl Config {
              .unwrap_or_else(|| {
                  if active_project.is_trusted() {
@@ -15,10 +15,10 @@ index a0d541a..cfb8232 100644
                  }
              });
          if !approval_policy_was_explicit
-diff --git a/codex-rs/tui/src/lib.rs b/codex-rs/tui/src/lib.rs
+diff --git a/tui/src/lib.rs b/tui/src/lib.rs
 index 43230eb..4e9e9f6 100644
---- a/codex-rs/tui/src/lib.rs
-+++ b/codex-rs/tui/src/lib.rs
+--- a/tui/src/lib.rs
++++ b/tui/src/lib.rs
 @@ -1248,8 +1248,9 @@ async fn load_config_or_exit_with_fallback_cwd(
  }
  
